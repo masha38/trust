@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=700, user-scalable=no, target-densitydpi=high-dpi" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <title>웨이블런트 양양</title>
+    <meta property="og:url" content="" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="img/metaImg.jpg" />
+    <meta property="og:title" content="웨이블런트 양양" />
+    <meta property="og:description" content="웨이블런트 양양" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="css/form.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- 하단 고정 배너 -->
+    <div class="mobile-fixed-banner">
+        <div class="mobile-banner-item" onclick="scrollToForm()">
+            <span>문의하기</span>
+        </div>
+    </div>
+    <div id="wrap">
+        <div class="container">
+            <div class="swiper mySwiper"></div>
+            <p><img src="img2/image4-1.gif" width="700" height="602"><img src="img2/image5-1.gif" width="700" height="193"><img src="img2/image6-1.gif" width="700" height="43"><img src="img2/image7-1.jpg" width="700" height="394"></p>
+            <p><img src="img/bg1-1.jpg" alt="">
+              <img src="img/bg2.jpg" alt="">
+              <video width="100%" height="auto" controls preload="none" poster="../img/movie.webp">
+                <source src="../img/wavellent.mp4" type="video/mp4">
+                브라우저가 video 태그를 지원하지 않습니다.
+              </video>
+              <img src="img/bg3-1.jpg" alt="">
+              <a href="tel:01038798942" class="numberBg">
+                <img src="img/bg3-2.jpg" alt="">
+              </a>
+              <img src="img/bg4.jpg" alt="">
+              <img src="img/bg5.jpg" alt="">
+            </p>
+            <form class="form form_m" method="post" onsubmit="return chk_validate(this)" id="contactForm">
+                <ul>
+                    <li>
+                        <dl>
+                            <dt>이름</dt>
+                            <dd>
+                                <input type="text" name="value1" placeholder="이름을 입력해주세요." maxlength="50">
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt>연락처</dt>
+                            <dd>
+                                <input type="tel" name="value2" placeholder="연락처를 입력해주세요." maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                            </dd>
+                        </dl>
+                    </li>
+                    <li>
+                        <dl>
+                            <dt>연령대</dt>
+                            <dd>
+                                <input type="text" name="value3" placeholder="ex) 30대, 40대, 50대" maxlength="50">
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt>주소</dt>
+                            <dd>
+                                <input type="text" name="value4" placeholder="ex) 서울시 강남구 역삼동" maxlength="100">
+                            </dd>
+                        </dl>
+                    </li>
+                </ul>
+                <div class="agree">
+                    <input type="checkbox" name="agree" id="agree">
+                    <label for="agree">개인정보 수집 및 이용약관에 동의합니다.</label>
+                    <a href="javascript:pri();">[더보기]</a>
+                </div>
+                <input type="image" src="img/btn.png" value="submit">
+            </form>
+        </div>
+    </div>
+</body>
+<script src="js/jquery-3.6.1.min.js"></script>
+<script src="js/validate.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    var swiper = new Swiper(".mySwiper", {
+        spaceBetween: 30,
+        effect: "fade",
+        loop: true,
+        autoplay: {
+            delay: 3500,
+            disableOnInteraction: false,
+        }
+    });
+</script>
+<script>
+    /* 개인정보 취급 방침 */
+    function pri() {
+        var Cwidth = 500;
+        var Cheight = 190;
+        var CTop = (screen.height - Cheight) / 2;
+        var CLeft = (screen.width - Cwidth) / 2;
+
+        window.open(
+            "pri.html",
+            "pri",
+            "top=" +
+            CTop +
+            ",left=" +
+            CLeft +
+            ",width=" +
+            Cwidth +
+            ",height=" +
+            Cheight +
+            ",menubars=no, scrollbars=yes"
+        );
+    }
+
+    /* 폼으로 스크롤 이동 */
+    function scrollToForm() {
+        document.getElementById('contactForm').scrollIntoView({ 
+            behavior: 'smooth' 
+        });
+    }
+
+    /* 스크롤 이벤트로 배너 표시/숨김 제어 */
+    window.addEventListener('scroll', function() {
+        const form = document.getElementById('contactForm');
+        const banner = document.querySelector('.mobile-fixed-banner');
+        
+        if (form && banner) {
+            const formRect = form.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            // 폼이 화면에 보이는지 확인
+            const isFormVisible = formRect.top < windowHeight && formRect.bottom > 0;
+            
+            if (isFormVisible) {
+                banner.classList.add('hidden');
+            } else {
+                banner.classList.remove('hidden');
+            }
+        }
+    });
+</script>
+
+</html>
